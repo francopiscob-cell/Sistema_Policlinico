@@ -1,8 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package vista;
+
+import javax.swing.JOptionPane;
+import modelo.CitaDuplicadaException;
+import servicio.DatosDemostracion;
+import servicio.GestorPoliclinico;
+
 
 /**
  *
@@ -35,6 +37,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         btnCitas = new javax.swing.JButton();
         btnBuscar = new javax.swing.JButton();
         btnRegistro = new javax.swing.JButton();
+        btnDemo = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -62,6 +65,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         btnRegistro.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         btnRegistro.addActionListener(this::btnRegistroActionPerformed);
 
+        btnDemo.setText("Cargar Demo");
+        btnDemo.addActionListener(this::btnDemoActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -79,6 +85,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                             .addComponent(btnBuscar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnRegistro, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap(119, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(btnDemo)
+                .addGap(20, 20, 20))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -92,7 +102,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 .addComponent(btnBuscar)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnRegistro)
-                .addGap(0, 63, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
+                .addComponent(btnDemo)
+                .addContainerGap())
         );
 
         pack();
@@ -113,6 +125,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private void btnRegistroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistroActionPerformed
         new DialogoRegistro(this, true).setVisible(true);
     }//GEN-LAST:event_btnRegistroActionPerformed
+
+    private void btnDemoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDemoActionPerformed
+        try {
+            boolean cargado = DatosDemostracion.cargar(GestorPoliclinico.getInstancia());
+            JOptionPane.showMessageDialog(this, cargado
+                    ? "Datos de demostración cargados: 5 pacientes, 6 citas y 3 atenciones."
+                    : "Ya hay datos cargados; no se agregó nada.");
+        } catch (CitaDuplicadaException | IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(this, "No se pudieron cargar los datos: " + e.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnDemoActionPerformed
 
     /**
      * @param args the command line arguments
@@ -142,6 +166,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnCitas;
+    private javax.swing.JButton btnDemo;
     private javax.swing.JButton btnPacientes;
     private javax.swing.JButton btnRegistro;
     private javax.swing.JLabel lblTitulo;
